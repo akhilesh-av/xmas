@@ -1,0 +1,296 @@
+:root {
+  --pine: #10241c;
+  --pine-deep: #07140f;
+  --cream: #f4efe4;
+  --gold: #e4c27a;
+  --cranberry: #8d2433;
+  --ink: #1b2822;
+  --muted: #5c6b63;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  color: var(--cream);
+  background: #07140f url("/team.jpg") center 32% / cover no-repeat fixed;
+}
+
+.wash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 214, 120, 0.28), transparent 32%),
+    radial-gradient(ellipse at 88% 8%, rgba(180, 32, 48, 0.32), transparent 34%),
+    radial-gradient(circle at 20% 80%, rgba(255, 80, 90, 0.16), transparent 18%),
+    radial-gradient(circle at 78% 70%, rgba(255, 196, 90, 0.18), transparent 16%),
+    linear-gradient(180deg, rgba(7, 18, 14, 0.28) 0%, rgba(7, 18, 14, 0.55) 46%, rgba(7, 16, 12, 0.82) 100%);
+}
+
+.lights {
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0 2%, rgba(90, 140, 70, 0.0) 2% 100%),
+    radial-gradient(circle at 5% 22px, #ff4d5e 0 5px, rgba(255, 77, 94, 0.45) 7px, transparent 12px),
+    radial-gradient(circle at 13% 34px, #ffe08a 0 5px, rgba(255, 224, 138, 0.45) 7px, transparent 12px),
+    radial-gradient(circle at 21% 18px, #7dffb0 0 5px, rgba(125, 255, 176, 0.35) 7px, transparent 12px),
+    radial-gradient(circle at 29% 36px, #ff4d5e 0 5px, rgba(255, 77, 94, 0.45) 7px, transparent 12px),
+    radial-gradient(circle at 37% 16px, #ffe08a 0 5px, rgba(255, 224, 138, 0.45) 7px, transparent 12px),
+    radial-gradient(circle at 45% 32px, #8ec5ff 0 5px, rgba(142, 197, 255, 0.4) 7px, transparent 12px),
+    radial-gradient(circle at 53% 18px, #ff4d5e 0 5px, rgba(255, 77, 94, 0.45) 7px, transparent 12px),
+    radial-gradient(circle at 61% 36px, #ffe08a 0 5px, rgba(255, 224, 138, 0.45) 7px, transparent 12px),
+    radial-gradient(circle at 69% 16px, #7dffb0 0 5px, rgba(125, 255, 176, 0.35) 7px, transparent 12px),
+    radial-gradient(circle at 77% 34px, #ff4d5e 0 5px, rgba(255, 77, 94, 0.45) 7px, transparent 12px),
+    radial-gradient(circle at 85% 18px, #ffe08a 0 5px, rgba(255, 224, 138, 0.45) 7px, transparent 12px),
+    radial-gradient(circle at 93% 32px, #8ec5ff 0 5px, rgba(142, 197, 255, 0.4) 7px, transparent 12px);
+}
+
+.lights::before {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 10px;
+  height: 28px;
+  border-bottom: 2px solid rgba(34, 72, 40, 0.85);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  transform: scaleY(0.55);
+}
+
+.snow,
+.snow::before,
+.snow::after {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background-image:
+    radial-gradient(2px 2px at 8% 12%, rgba(255, 255, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(2px 2px at 22% 38%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 18%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 63% 28%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 14%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(2px 2px at 90% 42%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 14% 72%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(2px 2px at 48% 80%, rgba(255, 255, 255, 0.35) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 84% 76%, rgba(255, 255, 255, 0.5) 50%, transparent 51%);
+}
+
+.snow::before {
+  animation: drift 18s linear infinite;
+  opacity: 0.85;
+}
+
+.snow::after {
+  animation: drift 26s linear infinite reverse;
+  opacity: 0.55;
+  transform: scale(1.2);
+}
+
+@keyframes drift {
+  from { background-position: 0 -10vh; }
+  to { background-position: 0 110vh; }
+}
+
+.stage {
+  position: relative;
+  z-index: 3;
+  width: min(640px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 64px 0 48px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--gold);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(64px, 12vw, 104px);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+
+.lede {
+  max-width: 38rem;
+  margin: 18px 0 28px;
+  color: rgba(244, 239, 228, 0.82);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.card {
+  background: rgba(244, 239, 228, 0.96);
+  color: var(--ink);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+
+form {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid #e4d8c4;
+  background: #fffdf9;
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 14px 16px;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #c6a15a;
+  box-shadow: 0 0 0 4px rgba(198, 161, 90, 0.2);
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+select {
+  appearance: none;
+  padding-right: 42px;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  width: 0;
+}
+
+button {
+  margin-top: 16px;
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 18px;
+  background: var(--cranberry);
+  color: #fffaf3;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #741c29;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.status {
+  min-height: 1.4em;
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.status.good {
+  color: #1f6b45;
+}
+
+.status.bad {
+  color: #8d2433;
+}
+
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  border: 1px solid rgba(228, 194, 122, 0.35);
+  border-radius: 999px;
+  padding: 8px 12px;
+  color: rgba(244, 239, 228, 0.86);
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding-top: 36px;
+  }
+
+  .card {
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow::before,
+  .snow::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    background-attachment: scroll;
+    background-position: center top;
+  }
+}

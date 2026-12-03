@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Secret Santa</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@360;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="wash" aria-hidden="true"></div>
+    <div class="lights" aria-hidden="true"></div>
+    <div class="snow" aria-hidden="true"></div>
+    <main class="stage">
+      <p class="eyebrow">Christmas draw · ten names</p>
+      <h1>Secret Santa</h1>
+      <p class="lede">
+        Pick your own name, leave your email, and the person you are buying for arrives in your inbox. The page never shows a match.
+      </p>
+
+      <section class="card">
+        <form id="claim-form">
+          <label for="name">Your name</label>
+          <div class="select-wrap">
+            <select id="name" name="name" required>
+              <option value="">Choose your name</option>
+            </select>
+          </div>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required />
+
+          <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <button id="submit" type="submit">Email me my person</button>
+          <p id="status" class="status" role="status"></p>
+        </form>
+      </section>
+
+      <ul class="rules">
+        <li>Gift budget ₹400–₹500</li>
+        <li>If the 2nd or 3rd week is too late, arrange it earlier</li>
+        <li>Handed over on the team outing or lunch — date coming soon</li>
+      </ul>
+    </main>
+    <script src="/script.js"></script>
+  </body>
+</html>
