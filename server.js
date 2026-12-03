@@ -8,7 +8,9 @@ dotenv.config();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
-const DATA_DIR = path.join(__dirname, "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", "secret-santa")
+  : path.join(__dirname, "data");
 const DRAW_PATH = path.join(DATA_DIR, "assignments.json");
 
 const MEMBERS = [
@@ -402,8 +404,12 @@ app.post("/api/claim", async (req, res) => {
 
 ensureDraw();
 
-const port = Number(process.env.PORT) || 3000;
-app.listen(port, () => {
-  console.log(`Secret Santa is ready at http://localhost:${port}`);
-  console.log("The draw is in data/assignments.json and is not served on the site.");
-});
+export default app;
+
+if (!process.env.VERCEL) {
+  const port = Number(process.env.PORT) || 3000;
+  app.listen(port, () => {
+    console.log(`Secret Santa is ready at http://localhost:${port}`);
+    console.log("The draw is in data/assignments.json and is not served on the site.");
+  });
+}
