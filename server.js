@@ -15,7 +15,7 @@ const MEMBERS = [
   "Akhilesh",
   "Dona",
   "Chikku",
-  "Deepshma",
+  "Dweeshma",
   "Alna",
   "Anila",
   "Sanjith",
@@ -307,7 +307,13 @@ function tooManyRequests(ip) {
 }
 
 app.get("/api/members", (_req, res) => {
-  res.json({ members: MEMBERS });
+  const draw = readDraw();
+  res.json({
+    members: MEMBERS,
+    taken: MEMBERS.filter((name) =>
+      Object.prototype.hasOwnProperty.call(draw.deliveries, name)
+    ),
+  });
 });
 
 app.post("/api/claim", async (req, res) => {
@@ -345,13 +351,12 @@ app.post("/api/claim", async (req, res) => {
       const giftee = draw.assignments[name];
       const previous = draw.deliveries[name];
 
-      if (previous?.email && previous.email !== email) {
+      if (previous) {
         return {
           status: 409,
           body: {
             ok: false,
-            message:
-              "This name is already tied to another email. Use the original inbox, or ask the organiser to reset it.",
+            message: "This name has already been taken.",
           },
         };
       }
